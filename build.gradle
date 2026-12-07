@@ -4,8 +4,8 @@ plugins {
     id 'com.krakenplugins.plugin' version '0.2.1'
 }
 
-def runeLiteVersion = '1.13.6' // latest.release
-def krakenApiVersion = System.getenv("KRAKEN_API_VERSION") ?: '5.2.9'
+def runeLiteVersion = '1.13.9' // latest.release
+def krakenApiVersion = System.getenv("KRAKEN_API_VERSION") ?: '5.5.2'
 
 subprojects {
     apply plugin: 'com.krakenplugins.plugin'
