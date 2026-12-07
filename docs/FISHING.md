@@ -21,17 +21,17 @@ To use this plugin effectively, please ensure the following:
 
 ## Limitations
 
-- **Location** - The script only works in the 3 aforementioned locations.
-- **Cooking** - Cooking is only supported at the barbarian village location. It uses the permanent fire next to the fishing spots, and needs Cooking level 15 for trout and 25 for salmon. Fish above your Cooking level are not cooked. Enable **Drop Fish** too, so the cooked (and any uncookable) fish are dropped and the script goes back to fishing.
+- **Location**: The script only works in the 3 aforementioned locations.
+- **Cooking**: Cooking is only supported at the barbarian village location. It uses the permanent fire next to the fishing spots, and needs Cooking level 15 for trout and 25 for salmon. Fish above your Cooking level are not cooked. Enable **Drop Fish** too, so the cooked (and any uncookable) fish are dropped and the script goes back to fishing.
 
 ## Running the Plugin
-To run the mining plugin, use the following commands in your terminal:
+Install the [Kraken client](https://kraken-plugins.com/docs/client/download.html), then run this from the repository root:
 
 ```shell
-./gradlew build
-
-java -jar ./build/libs/kraken-example-plugin-1.0.0.jar --developer-mode com.krakenplugins.example.fishing.FishingPlugin
+./gradlew :fishing:runKraken
 ```
+
+This builds the plugin and starts the client with it sideloaded. See the repository README for other ways to run it.
 
 ## Configuration
 The plugin offers several configuration options to customize its behavior.

@@ -21,13 +21,13 @@ To use this plugin effectively, please ensure the following:
 - **Method**: The script focuses on bonfires and does not support the traditional method of lighting lines of fires.
 
 ## Running the Plugin
-To run the firemaking plugin, use the following commands in your terminal:
+Install the [Kraken client](https://kraken-plugins.com/docs/client/download.html), then run this from the repository root:
 
 ```shell
-./gradlew build
-
-java -jar ./build/libs/kraken-example-plugin-1.0.0.jar --developer-mode com.krakenpluging.example.firemaking.FiremakingPlugin
+./gradlew :firemaking:runKraken
 ```
+
+This builds the plugin and starts the client with it sideloaded. See the repository README for other ways to run it.
 
 ## Configuration
 The plugin offers several configuration options to customize its behavior.

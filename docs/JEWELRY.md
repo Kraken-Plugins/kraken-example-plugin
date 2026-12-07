@@ -22,13 +22,13 @@ To use this plugin effectively, please ensure the following:
 - **Item**: Currently hardcoded to craft **Sapphire Necklaces**.
 
 ## Running the Plugin
-To run the jewelry plugin, use the following commands in your terminal:
+Install the [Kraken client](https://kraken-plugins.com/docs/client/download.html), then run this from the repository root:
 
 ```shell
-./gradlew build
-
-java -jar ./build/libs/kraken-example-plugin-1.0.0.jar --developer-mode com.krakenplugins.example.jewelry.JewelryPlugin
+./gradlew :jewelry:runKraken
 ```
+
+This builds the plugin and starts the client with it sideloaded. See the repository README for other ways to run it.
 
 ## Configuration
 The plugin offers several configuration options to customize its behavior.

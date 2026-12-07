@@ -7,7 +7,7 @@
 <h3 align="center">Kraken Example Plugins</h3>
 
   <p align="center">
-   An set of example plugins utilizing the Kraken API
+   Example plugins built with the Kraken API
     <br />
 </div>
 
@@ -18,26 +18,13 @@
 
 # Kraken Example Plugins
 
-This repository contains examples for writing plugins using the [Kraken API](https://github.com/cbartram/kraken-api.git).
-The Kraken API extends the RuneLite API with the ability to interact with various game entities, including:
+A multi module Gradle build of skilling automation plugins written with the [Kraken API](https://github.com/Kraken-Plugins/kraken-api).
+It doubles as the reference for building, sideloading and publishing your own plugins: the build applies the
+[Kraken Gradle plugin](https://github.com/Kraken-Plugins/kraken-gradle-plugin), and CI publishes a signed release that the Kraken client loads as an
+[external repository](https://kraken-plugins.com/docs/api/external-repositories.html).
 
-- Widgets (Prayers, Spells, Interfaces, etc...)
-- NPC's
-- Players
-- Ground Items
-- Game Objects
-- Equipment
-- World Hopping
-- Container Items (Inventory, Bank, etc...)
-- and more!
-
-The Kraken API also ships with several handy features for developing plugins right on top of RuneLite.
-This repository contains several examples of fully functioning automation scripts showcasing the API's capabilities.
-
-### Plugin & Script Requirements
-
-You can read more about the individual plugins, their features, and their requirements
-in their respective README's linked below.
+The plugins are Mining, Woodcutting, Fishing, Jewelry, Firemaking, Runecrafting and Combat. Each one needs the
+[Kraken client](https://kraken-plugins.com/docs/client/download.html), which provides RuneLite and the Kraken API at runtime. Details and requirements:
 
 - [Mining Plugin](docs/MINING.md)
 - [Woodcutting Plugin](docs/WOODCUTTING.md)
@@ -46,56 +33,43 @@ in their respective README's linked below.
 - [Firemaking Plugin](docs/FIREMAKING.md)
 - [Runecrafting Plugin](docs/RUNECRAFTING.md)
 
-> **Note:** These plugins are dependent on the [Kraken API](https://github.com/Kraken-Plugins/kraken-api) and require the Kraken Client to be installed. We strongly
-> recommend using the [Kraken Client](https://kraken-plugins.com/) to make testing and using these plugins simple.
+## Use the plugins
 
-# QuickStart
+### From the external repository
 
-Because the [Kraken API](https://github.com/Kraken-Plugins/kraken-api) is required on the Runtime classpath we recommend using the [Kraken Client](https://kraken-plugins.com/docs/client/download.html) to sideload the plugins
-as it already loads the [Kraken API](https://github.com/Kraken-Plugins/kraken-api) automatically. This ensures you don't have to write your own plugin loader! The
-following steps assume you are using the Kraken client.
+In the Kraken client, open the Kraken plugin in the sidebar, go to **External Plugins**, click **Add Repository** and paste:
 
-Instructions for setting up the Kraken Client can [be found here](https://kraken-plugins.com/docs/client/download.html).
-
-If you'd prefer to run the plugins individually or without the Kraken Client, then each plugin has its own test file
-in `{plugin}/src/test/Run{Plugin}PluginTest.java` class which will run the plugin in RuneLite. Remember to add `-ea` to 
-your JVM assertions!
-
-## Run with External Repository
-
-The Kraken client supports loading plugins from external repositories, including this one! To load these 
-plugins, simply add this repo as a source for the plugins.
+```text
+https://github.com/Kraken-Plugins/kraken-example-plugin/releases/latest/download/manifest.json
+```
 
 ![external-repo](docs/images/add-repo.png)
 
-Paste the link to the repositories latest manifest here in the dialogue:
-
-`https://github.com/Kraken-Plugins/kraken-example-plugin/releases/latest/download/manifest.json`
-
-Once you add this repository, the plugins will be loaded automatically:
+Review the repository and click **Approve and load**:
 
 ![repo-loaded](docs/images/repo-loaded.png)
 
-You will find your plugins in the Kraken plugins list:
+The plugins appear in the Kraken plugins list:
 
 ![sideloaded-plugins-list](docs/images/sideloaded.png)
 
-## Plugin Verification
-
-The plugins and manifest being loaded into your client is signed. You can verify it by comparing what you see in the client
-with this fingerprint:
+The manifest is signed. The review screen shows the signing key's fingerprint, which should be:
 
 ```text
-9174A4AA201DBB92
+9174 A4AA 201D BB92
 ```
 
 ![signed](docs/images/signed.png)
 
-## Run with the Kraken Gradle plugin
+### Sideload the jars by hand
 
-This build applies the [Kraken Gradle plugin](https://github.com/Kraken-Plugins/kraken-gradle-plugin), which launches
-your installed [Kraken client](https://kraken-plugins.com/) with the plugins you build sideloaded. Install the Kraken
-client first, then run:
+Download the jars from the [latest release](https://github.com/Kraken-Plugins/kraken-example-plugin/releases/latest), or build them
+with `./gradlew assemble`, and put them in `~/.runelite/kraken/sideloaded-plugins`. The client loads every jar in that
+folder at startup.
+
+## Develop
+
+Install the Kraken client and JDK 17, then run:
 
 ```shell
 # Every example plugin at once
@@ -111,57 +85,39 @@ client first, then run:
 `runKraken` builds the plugin jars and starts the client the same way the Kraken launcher does, so the client brings the
 Kraken API built for the current RuneLite. Nothing is copied into `~/.runelite/kraken/sideloaded-plugins`.
 
-To check that each plugin only uses Kraken API classes and methods the client actually has:
-
 ```shell
-./gradlew krakenCheck
+./gradlew build           # compile, test and check every plugin against the Kraken API the client runs
+./gradlew krakenCheck     # only the API check
+./gradlew :mining:krakenVersions
 ```
 
-`krakenCheck` reads the compiled jar and looks up every Kraken API call in the API jar the production Kraken bootstrap
-ships, so a call the client doesn't have fails the build instead of throwing `NoSuchMethodError` in the client. It runs
-as part of `./gradlew build`. `./gradlew :mining:krakenVersions` prints the versions involved.
-
-### Sideloading by hand
-
-You can also build the jars with `./gradlew assemble` and copy them from `<plugin>/build/libs` into
-`~/.runelite/kraken/sideloaded-plugins`. The Kraken client
-loads every jar in that directory at startup, and the plugins appear in the list of Kraken plugins.
-
-![sideloaded-plugins](docs/images/sideloaded.png)
-
-## Building
-
-To set up your development environment, we recommend following [this guide on RuneLite's Wiki](https://github.com/runelite/runelite/wiki/Building-with-IntelliJ-IDEA).
-Use JDK 17. The Kraken API comes from the public Kraken Maven repository (`https://repo.kraken-plugins.com`), so no
-GitHub account or token is needed.
-
-```shell
-./gradlew clean assemble --parallel
-```
+`krakenCheck` looks up every Kraken API call in the API jar the production Kraken bootstrap ships, so a call the client
+doesn't have fails the build instead of throwing `NoSuchMethodError` in the client.
 
 Each plugin's jar is built as `<plugin>/build/libs/<plugin>-<version>.jar`, with the version set in that plugin's
-`build.gradle`.
+`build.gradle`. The Kraken API comes from the public Kraken Maven repository (`https://repo.kraken-plugins.com`), so no
+GitHub account or token is needed. Set `KRAKEN_API_VERSION` to build against a different API version than the one pinned
+in the root `build.gradle`.
 
-### Publishing a release
+Each plugin also has a `Run<Plugin>PluginTest` class in its `src/test/java` that starts plain RuneLite with the plugin
+from your IDE. Add `-ea` to the VM args and `--developer-mode` to the program arguments. That path uses the Kraken API
+you compile against, not the client's, so keep `krakenApiVersion` and `runeLiteVersion` in the root `build.gradle` current.
 
-CI publishes every push to `master` as a GitHub release that the Kraken client can load as an external repository
-(`.github/workflows/workflow.yml`). The work happens in one Gradle task:
+## Publish a release
+
+CI (`.github/workflows/workflow.yml`) publishes every push to `master` as a GitHub release. The work happens in one
+Gradle task:
 
 ```shell
-KRAKEN_SIGNING_KEY="$(cat signing-key.pem)" VERSION=1.0.89 ./gradlew krakenRelease
+KRAKEN_SIGNING_KEY="$(cat signing-key.pem)" VERSION=1.0.90 ./gradlew krakenRelease
 ```
 
 It checks every plugin with `krakenCheck`, then writes the jars and a signed `manifest.json` to `build/kraken-release`.
-`./gradlew krakenManifest` writes the unsigned manifest to `build/kraken/manifest.json` if you only want to look at it,
-and `./gradlew krakenKeygen` creates a signing key for a repository of your own.
+`./gradlew krakenManifest` writes the unsigned manifest to `build/kraken/manifest.json`, and `./gradlew krakenKeygen`
+creates a signing key for a repository of your own. The release attaches the jars and manifest to the GitHub release
+tagged `v<version>`, which is why the manifest URL above ends in `releases/latest/download/manifest.json`.
 
-The `Run<Plugin>PluginTest` classes still work for running a single plugin from the IDE without the Kraken client. Add
-`-ea` to the VM args and `--developer-mode` to the program arguments. That path runs plain RuneLite with the Kraken API
-you compile against, so keep `krakenApiVersion` and `runeLiteVersion` in `build.gradle` current.
-
-## Gradle Kraken API
-
-To use the Kraken API in your own plugin, add the Kraken plugin repository and apply the Gradle plugin:
+## Use the Gradle plugin in your own project
 
 ```groovy
 // settings.gradle
@@ -176,12 +132,12 @@ pluginManagement {
 ```groovy
 // build.gradle
 plugins {
-    id 'com.krakenplugins.plugin' version '0.2.0'
+    id 'com.krakenplugins.plugin' version '0.2.1'
 }
 
 kraken {
-    apiVersion = '5.2.2'        // adds com.github.kraken:kraken-api
-    runeliteVersion = '1.13.1'  // adds net.runelite:client
+    apiVersion = '5.5.2'        // adds com.github.kraken:kraken-api
+    runeliteVersion = '1.13.9'  // adds net.runelite:client
     lombokVersion = '1.18.30'   // optional
 
     release {
@@ -191,45 +147,20 @@ kraken {
 }
 ```
 
-The plugin adds the repositories these resolve from and declares them `compileOnly` and `testImplementation`, since the
-client provides both at runtime.
+The plugin adds the repositories these resolve from and declares both dependencies `compileOnly` and
+`testImplementation`, since the client provides them at runtime. See the
+[Kraken Gradle plugin README](https://github.com/Kraken-Plugins/kraken-gradle-plugin#readme) for every option and the
+[Kraken API README](https://github.com/Kraken-Plugins/kraken-api#readme) for the latest API version.
 
-See [the Kraken API docs](https://github.com/Kraken-Plugins/kraken-api?tab=readme-ov-file#gradle-example-recommended) for more.
+## Built with
 
-## 🛠 Built With
+* [Java](https://www.java.com/) and [Gradle](https://gradle.org/)
+* [RuneLite](https://runelite.net), the backbone for the API
+* [Kraken API](https://github.com/Kraken-Plugins/kraken-api), the interaction API
 
-* [Java](https://www.java.org/) — Core language
-* [Gradle](https://gradle.org/) — Build tool
-* [RuneLite](https://runelite.net) — Used for as the backbone for the API
-* [Kraken API](https://github.com/Kraken-Plugins/kraken-api) – Interaction API
+## License
 
----
-
-## 🤝 Contributing
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
-
----
-
-## 🔖 Versioning
-
-We use [Semantic Versioning](http://semver.org/).
-See the [tags on this repository](https://github.com/Kraken-Plugins/kraken-api/tags) for available releases.
-
----
-
-## 📜 License
-
-This project is licensed under the [GNU General Public License 3.0](LICENSE.md).
-
----
-
-## 🙏 Acknowledgments
-
-* **RuneLite** — The splash screen and much of the core codebase come from RuneLite.
-* **Microbot** — For clever ideas on client and plugin interaction.
-* **Packet Utils** - Plugin from Ethan Vann providing access to complex packet sending functionality which was used to develop the core.packet package of the API
-
+This project is licensed under the [GNU General Public License 3.0](LICENSE).
 
 [contributors-shield]: https://img.shields.io/github/contributors/Kraken-Plugins/kraken-example-plugin.svg?style=for-the-badge
 [contributors-url]: https://github.com/Kraken-Plugins/kraken-example-plugin/graphs/contributors

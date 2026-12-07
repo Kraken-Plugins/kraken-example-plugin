@@ -19,13 +19,13 @@ To use this plugin effectively, please ensure the following:
 - **Location**: This plugin is specifically designed for **Draynor Village** (Draynor Bank and surrounding trees). It does not support other locations.
 
 ## Running the Plugin
-To run the woodcutting plugin, use the following commands in your terminal:
+Install the [Kraken client](https://kraken-plugins.com/docs/client/download.html), then run this from the repository root:
 
 ```shell
-./gradlew build
-
-java -jar ./build/libs/kraken-example-plugin-1.0.0.jar --developer-mode com.krakenplugins.example.woodcutting.WoodcuttingPlugin
+./gradlew :woodcutting:runKraken
 ```
+
+This builds the plugin and starts the client with it sideloaded. See the repository README for other ways to run it.
 
 ## Configuration
 The plugin offers several configuration options to customize its behavior.
